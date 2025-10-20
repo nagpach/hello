@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Investor Knowledge Chatbot</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <h1>📊 Investor Knowledge Chatbot</h1>
+                <p class="subtitle">Your AI assistant for stock portfolio investment knowledge</p>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="sidebar">
+                <h3>Quick Topics</h3>
+                <div class="topic-list">
+                    <button class="topic-btn" data-topic="What are stocks and how do they work?">Stock Basics</button>
+                    <button class="topic-btn" data-topic="How should I diversify my portfolio?">Portfolio Diversification</button>
+                    <button class="topic-btn" data-topic="How do I manage investment risk?">Risk Management</button>
+                    <button class="topic-btn" data-topic="What is fundamental analysis?">Fundamental Analysis</button>
+                    <button class="topic-btn" data-topic="Tell me about technical analysis">Technical Analysis</button>
+                    <button class="topic-btn" data-topic="Tell me about dividend investing">Dividend Investing</button>
+                    <button class="topic-btn" data-topic="When should I buy or sell stocks?">Market Timing</button>
+                    <button class="topic-btn" data-topic="What are ETFs?">ETF Investing</button>
+                    <button class="topic-btn" data-topic="How can I invest tax-efficiently?">Tax Strategy</button>
+                    <button class="topic-btn" data-topic="I'm a beginner, how do I start?">Beginner Guide</button>
+                    <button class="topic-btn" data-topic="What mistakes should I avoid?">Common Mistakes</button>
+                </div>
+                <button id="clearBtn" class="clear-btn">Clear Conversation</button>
+            </div>
+
+            <div class="chat-container">
+                <div id="chatMessages" class="chat-messages">
+                    <div class="message bot-message">
+                        <div class="message-content">
+                            <strong>Welcome to the Investor Knowledge Chatbot!</strong><br><br>
+                            I'm here to help you learn about stock portfolio investments. You can:
+                            <ul>
+                                <li>Click on any quick topic on the left</li>
+                                <li>Type your own questions below</li>
+                                <li>Ask about stocks, portfolios, risk management, analysis, and more</li>
+                            </ul>
+                            What would you like to learn about today?
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat-input-container">
+                    <form id="chatForm">
+                        <input
+                            type="text"
+                            id="userInput"
+                            placeholder="Ask me about investing, portfolios, risk management, or any investment topic..."
+                            autocomplete="off"
+                        >
+                        <button type="submit" id="sendBtn">
+                            <span>Send</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+                            </svg>
+                        </button>
+                    </form>
+                    <div id="typingIndicator" class="typing-indicator" style="display: none;">
+                        <span></span><span></span><span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
